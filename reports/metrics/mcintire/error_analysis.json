@@ -1,0 +1,487 @@
+{
+  "model": "baseline",
+  "n_test_errors": 41,
+  "n_test": 623,
+  "most_confident_errors": [
+    {
+      "true": "FAKE",
+      "predicted": "REAL",
+      "p_fake": 0.0281,
+      "snippet": "Christie Lost Republicans The 2012 Election. He May Be Losing Them The 2016 Election, Too. By: Ben Shapiro November 4, 2016 Ambition can be dangerous. Not just for the ambitious man or woman, but for the country \u2013 for all those who ally with the ambitious person. For the last eight years, one of the most ambitious men in politics has been New Jersey Governor Chris Christie. Hailed as a conservativ",
+      "top_words": [
+        {
+          "word": "new",
+          "impact": -0.0135,
+          "direction": "real"
+        },
+        {
+          "word": "rubio",
+          "impact": -0.0101,
+          "direction": "real"
+        },
+        {
+          "word": "president",
+          "impact": -0.0087,
+          "direction": "real"
+        },
+        {
+          "word": "obama",
+          "impact": -0.0084,
+          "direction": "real"
+        },
+        {
+          "word": "election",
+          "impact": 0.0067,
+          "direction": "fake"
+        },
+        {
+          "word": "hillary",
+          "impact": 0.0063,
+          "direction": "fake"
+        },
+        {
+          "word": "november",
+          "impact": 0.0059,
+          "direction": "fake"
+        },
+        {
+          "word": "fox",
+          "impact": -0.0057,
+          "direction": "real"
+        }
+      ]
+    },
+    {
+      "true": "REAL",
+      "predicted": "FAKE",
+      "p_fake": 0.9228,
+      "snippet": "Hannity: WikiLeaks Has Proven That \"Everything The Conspiracy Theorists Said\" Was True. Radio host Sean Hannity said on his show Wednesday that the latest revelations about Hillary Clinton's campaign from WikiLeaks prove that \"everything that conspiracy theorists have said over the years\" is true. His examples: -- \"Hillary knew that Saudi Arabia and Qatar were funding ISIS.\" -- \"Hillary Clinton's ",
+      "top_words": [
+        {
+          "word": "hillary",
+          "impact": 0.066,
+          "direction": "fake"
+        },
+        {
+          "word": "said",
+          "impact": -0.0425,
+          "direction": "real"
+        },
+        {
+          "word": "wikileaks",
+          "impact": 0.0362,
+          "direction": "fake"
+        },
+        {
+          "word": "it's",
+          "impact": -0.0209,
+          "direction": "real"
+        },
+        {
+          "word": "clinton",
+          "impact": 0.0191,
+          "direction": "fake"
+        },
+        {
+          "word": "saudi",
+          "impact": 0.0173,
+          "direction": "fake"
+        },
+        {
+          "word": "arabia",
+          "impact": 0.0135,
+          "direction": "fake"
+        },
+        {
+          "word": "new",
+          "impact": -0.0111,
+          "direction": "real"
+        }
+      ]
+    },
+    {
+      "true": "REAL",
+      "predicted": "FAKE",
+      "p_fake": 0.8847,
+      "snippet": "Tsarnaev Mom: Americans Are 'Terrorists'. Convicted Boston Marathon bomber Dzhokhar Tsarnaev's mother, Zubeidat, has reportedly posted a statement online declaring Americans \"the terrorists here\" and calling her son \"the best of the best.\" In a message sent to a family friend on Russian social media site VKontakte, Zubeidat Tsarnaev wrote, \"I will never forget it. May god bless those who helped my",
+      "top_words": [
+        {
+          "word": "verdict",
+          "impact": -0.0261,
+          "direction": "real"
+        },
+        {
+          "word": "said",
+          "impact": -0.0172,
+          "direction": "real"
+        },
+        {
+          "word": "message",
+          "impact": -0.0124,
+          "direction": "real"
+        },
+        {
+          "word": "posted",
+          "impact": 0.0123,
+          "direction": "fake"
+        },
+        {
+          "word": "russian",
+          "impact": 0.0094,
+          "direction": "fake"
+        },
+        {
+          "word": "sent",
+          "impact": 0.0093,
+          "direction": "fake"
+        },
+        {
+          "word": "mom",
+          "impact": 0.0091,
+          "direction": "fake"
+        },
+        {
+          "word": "deeply",
+          "impact": -0.0079,
+          "direction": "real"
+        }
+      ]
+    },
+    {
+      "true": "FAKE",
+      "predicted": "REAL",
+      "p_fake": 0.1566,
+      "snippet": "Baby Bonds: A Plan for Black/White Wealth Equality Conservatives Could Love?. by Yves Smith Yves here. I strongly suspect that Naked Capitalism readers will find a lot not to love about this proposal, but I'll let you have at it in the comments section. I'll start with two. The first is setting up this program as bonds, when they are most like a trust account. And why should the amount of the gran",
+      "top_words": [
+        {
+          "word": "percent",
+          "impact": -0.0214,
+          "direction": "real"
+        },
+        {
+          "word": "says",
+          "impact": -0.0209,
+          "direction": "real"
+        },
+        {
+          "word": "focused",
+          "impact": -0.0145,
+          "direction": "real"
+        },
+        {
+          "word": "conservatives",
+          "impact": -0.0132,
+          "direction": "real"
+        },
+        {
+          "word": "program",
+          "impact": -0.011,
+          "direction": "real"
+        },
+        {
+          "word": "wealth",
+          "impact": 0.011,
+          "direction": "fake"
+        },
+        {
+          "word": "new",
+          "impact": -0.0108,
+          "direction": "real"
+        },
+        {
+          "word": "lot",
+          "impact": -0.0105,
+          "direction": "real"
+        }
+      ]
+    },
+    {
+      "true": "REAL",
+      "predicted": "FAKE",
+      "p_fake": 0.8244,
+      "snippet": "John McCain: NSA Phone Surveillance Program Is Necessary. At the Pentagon, \"we have duplicated staff, and we have staffs that are four and five times larger than they were during the Vietnam War,\" said McCain. \"We have to get rid of the duplicate ways in the Pentagon and get rid of sequestration because it is destroying our ability to fund the nation.\"",
+      "top_words": [
+        {
+          "word": "pentagon",
+          "impact": 0.0423,
+          "direction": "fake"
+        },
+        {
+          "word": "said",
+          "impact": -0.03,
+          "direction": "real"
+        },
+        {
+          "word": "war",
+          "impact": 0.023,
+          "direction": "fake"
+        },
+        {
+          "word": "five",
+          "impact": -0.0213,
+          "direction": "real"
+        },
+        {
+          "word": "destroying",
+          "impact": 0.0201,
+          "direction": "fake"
+        },
+        {
+          "word": "four",
+          "impact": -0.0164,
+          "direction": "real"
+        },
+        {
+          "word": "necessary",
+          "impact": 0.0163,
+          "direction": "fake"
+        },
+        {
+          "word": "john",
+          "impact": -0.0143,
+          "direction": "real"
+        }
+      ]
+    },
+    {
+      "true": "FAKE",
+      "predicted": "REAL",
+      "p_fake": 0.1814,
+      "snippet": "President-Elect Donald Trump's First Televised Interview Since He Won the Election : Information. President-Elect Donald Trump's First Televised Interview Video CBS 60 Minutes Trump Talks Wall, Deportations, Roe v. Wade, and Clinton\u0092s Future in 60 Minutes Interview. November 14, 2016 Audio Lesley Stahl: Well, congratulations, Mr. Trump. Donald Trump: Thank you. Lesley Stahl: You\u0092re president-elect",
+      "top_words": [
+        {
+          "word": "said",
+          "impact": -0.0608,
+          "direction": "real"
+        },
+        {
+          "word": "election",
+          "impact": 0.0297,
+          "direction": "fake"
+        },
+        {
+          "word": "donald",
+          "impact": 0.0275,
+          "direction": "fake"
+        },
+        {
+          "word": "say",
+          "impact": -0.0263,
+          "direction": "real"
+        },
+        {
+          "word": "hillary",
+          "impact": 0.0214,
+          "direction": "fake"
+        },
+        {
+          "word": "campaign",
+          "impact": -0.0192,
+          "direction": "real"
+        },
+        {
+          "word": "president-elect",
+          "impact": 0.0171,
+          "direction": "fake"
+        },
+        {
+          "word": "going",
+          "impact": -0.0161,
+          "direction": "real"
+        }
+      ]
+    },
+    {
+      "true": "FAKE",
+      "predicted": "REAL",
+      "p_fake": 0.1845,
+      "snippet": "Hispanic Crowd Boos Marco Rubio off Stage Rafael Bernal, The Hill, October 25, 2016 Sen. Marco Rubio (R-Fla.) took the stage in Orlando at Calle Orange, a Puerto Rican-themed festival, on Sunday when some in the crowd started booing, NPR reported . The jeering got louder as the Cuban-American senator, seeking reelection after dropping his presidential bid earlier this year, was introduced. And whe",
+      "top_words": [
+        {
+          "word": "rubio",
+          "impact": -0.1009,
+          "direction": "real"
+        },
+        {
+          "word": "marco",
+          "impact": -0.054,
+          "direction": "real"
+        },
+        {
+          "word": "said",
+          "impact": -0.0495,
+          "direction": "real"
+        },
+        {
+          "word": "snip",
+          "impact": 0.0448,
+          "direction": "fake"
+        },
+        {
+          "word": "sunday",
+          "impact": -0.0441,
+          "direction": "real"
+        },
+        {
+          "word": "npr",
+          "impact": -0.0398,
+          "direction": "real"
+        },
+        {
+          "word": "says",
+          "impact": -0.0381,
+          "direction": "real"
+        },
+        {
+          "word": "october",
+          "impact": 0.0342,
+          "direction": "fake"
+        }
+      ]
+    },
+    {
+      "true": "REAL",
+      "predicted": "FAKE",
+      "p_fake": 0.779,
+      "snippet": "As His Campaign Crumbles, Trump Is Spending His Day Fighting With MSNBC's Joe Scarborough. Donald Trump's presidential campaign is literally losing red states by the day, so what is the Republican presidential nominee doing? He is sending angry tweets to MSNBC's Joe Scarborough. Instead of dealing with the fact that his campaign is literally burning to the ground, Donald Trump is once again plante",
+      "top_words": [
+        {
+          "word": "campaign",
+          "impact": -0.065,
+          "direction": "real"
+        },
+        {
+          "word": "republican",
+          "impact": -0.045,
+          "direction": "real"
+        },
+        {
+          "word": "hillary",
+          "impact": 0.0441,
+          "direction": "fake"
+        },
+        {
+          "word": "donald",
+          "impact": 0.0364,
+          "direction": "fake"
+        },
+        {
+          "word": "media",
+          "impact": 0.0322,
+          "direction": "fake"
+        },
+        {
+          "word": "coverage",
+          "impact": -0.0306,
+          "direction": "real"
+        },
+        {
+          "word": "joe",
+          "impact": 0.0286,
+          "direction": "fake"
+        },
+        {
+          "word": "crumbles",
+          "impact": 0.0243,
+          "direction": "fake"
+        }
+      ]
+    },
+    {
+      "true": "FAKE",
+      "predicted": "REAL",
+      "p_fake": 0.2382,
+      "snippet": "Voters Repudiate Clinton. Scott It's really amazing to see how little of the blame is going to Clinton herself. It was her decision to set-up a private email server. It was her decision to serve as Secretary of State while accepting millions from foreign governments. It was her decision to get paid hundreds of thousands of dollars while unofficially running for President. It was her decision to ca",
+      "top_words": [
+        {
+          "word": "secretary",
+          "impact": -0.0331,
+          "direction": "real"
+        },
+        {
+          "word": "labor",
+          "impact": -0.0316,
+          "direction": "real"
+        },
+        {
+          "word": "clinton",
+          "impact": 0.0268,
+          "direction": "fake"
+        },
+        {
+          "word": "state",
+          "impact": -0.0252,
+          "direction": "real"
+        },
+        {
+          "word": "president",
+          "impact": -0.0233,
+          "direction": "real"
+        },
+        {
+          "word": "obama",
+          "impact": -0.0216,
+          "direction": "real"
+        },
+        {
+          "word": "democratic",
+          "impact": 0.0197,
+          "direction": "fake"
+        },
+        {
+          "word": "decision",
+          "impact": -0.0182,
+          "direction": "real"
+        }
+      ]
+    },
+    {
+      "true": "REAL",
+      "predicted": "FAKE",
+      "p_fake": 0.7466,
+      "snippet": "Diehard GOP mom: No mother could ever vote for Trump. A president hellbent on destroying human decency would be toxic for my son and daughters. Listen up, fellow Republican moms, it's time to say enough is enough. It was time even before Donald Trump's vulgar boasts about what he could do to women because of his status, before a parade of women accused him of actions matching those words. No mothe",
+      "top_words": [
+        {
+          "word": "hillary",
+          "impact": 0.0314,
+          "direction": "fake"
+        },
+        {
+          "word": "republican",
+          "impact": -0.0299,
+          "direction": "real"
+        },
+        {
+          "word": "election",
+          "impact": 0.0293,
+          "direction": "fake"
+        },
+        {
+          "word": "never",
+          "impact": 0.0292,
+          "direction": "fake"
+        },
+        {
+          "word": "trump",
+          "impact": 0.0249,
+          "direction": "fake"
+        },
+        {
+          "word": "president",
+          "impact": -0.0209,
+          "direction": "real"
+        },
+        {
+          "word": "opinion",
+          "impact": -0.0197,
+          "direction": "real"
+        },
+        {
+          "word": "say",
+          "impact": -0.0185,
+          "direction": "real"
+        }
+      ]
+    }
+  ]
+}
