@@ -6,3 +6,4 @@ data/processed/
 models/transformer/
 .pytest_cache/
 models/onnx/model.onnx
+.DS_Store
