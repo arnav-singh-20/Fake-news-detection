@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake News Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f4ee; --card: #ffffff; --ink: #1c1917; --muted: #6b645c; --rule: #e3ddd2;
+    --fake: #c2410c; --fake-bg: #fdeee5; --real: #1d4ed8; --real-bg: #e7eefe; --warn-bg: #fff7d6; --warn: #7a5b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #15130f; --card: #1f1c17; --ink: #f2ede4; --muted: #a39b8f; --rule: #37322a;
+      --fake: #fb8a55; --fake-bg: #3a2216; --real: #7ea2ff; --real-bg: #18233f; --warn-bg: #3a3214; --warn: #f1d36b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { border-bottom: 3px double var(--rule); padding-bottom: 18px; margin-bottom: 28px; }
+  .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--muted); font-weight: 600; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: clamp(32px, 6vw, 52px); line-height: 1.05; margin: 6px 0 10px; }
+  .lede { color: var(--muted); max-width: 60ch; margin: 0; }
+  textarea { width: 100%; min-height: 220px; resize: vertical; padding: 16px; border: 1px solid var(--rule); border-radius: 10px;
+    background: var(--card); color: var(--ink); font: 15px/1.6 Inter, sans-serif; }
+  textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  button { font: 600 14px Inter, sans-serif; border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--rule);
+    background: var(--card); color: var(--ink); }
+  button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  button:disabled { opacity: .5; cursor: wait; }
+  .count { margin-left: auto; color: var(--muted); font-size: 13px; }
+  .result { margin-top: 28px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 24px; display: none; }
+  .verdict { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .stamp { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 40px; letter-spacing: .02em; }
+  .stamp.fake { color: var(--fake); } .stamp.real { color: var(--real); }
+  .conf { color: var(--muted); }
+  .meter { position: relative; height: 12px; border-radius: 6px; margin: 18px 0 6px;
+    background: linear-gradient(90deg, var(--real) 0%, var(--real-bg) 50%, var(--fake-bg) 50%, var(--fake) 100%); }
+  .needle { position: absolute; top: -5px; width: 4px; height: 22px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); transition: left .4s; }
+  .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .warn { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 10px 12px; margin-top: 14px; font-size: 14px; }
+  h2 { font-family: Fraunces, Georgia, serif; font-size: 20px; margin: 26px 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .chip.fake { background: var(--fake-bg); color: var(--fake); } .chip.real { background: var(--real-bg); color: var(--real); }
+  .chip small { opacity: .75; margin-left: 4px; }
+  .highlight { line-height: 1.8; font-size: 15px; max-height: 320px; overflow: auto; padding-right: 6px; }
+  mark { border-radius: 3px; padding: 0 2px; color: inherit; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  footer { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 16px; color: var(--muted); font-size: 13px; }
+  footer b { color: var(--ink); }
+  .err { color: var(--fake); margin-top: 12px; }
+</style>
+<script type="importmap">{"imports":{"@huggingface/transformers":"https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">NLP project · Fake news detection</div>
+    <h1>Is this article fake?</h1>
+    <p class="lede">Paste a full news article. This runs <b>entirely in your browser</b>: the model is downloaded once (about 67&nbsp;MB) and your text never leaves your device. The model scores how closely its writing resembles the fake and real
+      articles it was trained on, and shows which words drove that score.</p>
+  </header>
+
+  <textarea id="text" placeholder="Paste the headline and full text of a news article here..."></textarea>
+  <div class="row">
+    <button class="primary" id="go">Analyze</button>
+    <button id="s1">Sample: wire-style report</button>
+    <button id="s2">Sample: sensational post</button>
+    <button id="clear">Clear</button>
+    <span class="count" id="count">0 words</span>
+  </div>
+  <div class="err" id="err"></div>
+
+  <section class="result" id="result">
+    <div class="verdict"><span class="stamp" id="stamp"></span><span class="conf" id="conf"></span></div>
+    <div class="meter"><div class="needle" id="needle"></div></div>
+    <div class="scale"><span>Real</span><span>50 / 50</span><span>Fake</span></div>
+    <div id="warnings"></div>
+
+    <h2>What drove the score</h2>
+    <div class="chips" id="chips"></div>
+    <p class="note">Each word was removed in turn and the article re-scored. Red words pushed the score toward fake, blue toward real. Numbers are the change in P(fake), in percentage points.</p>
+
+    <h2>Highlighted text</h2>
+    <div class="highlight" id="hl"></div>
+  </section>
+
+  <footer>
+    <div id="model">Loading model info...</div>
+    <p>This model detects <b>stylistic and topical patterns</b> that were common in its training data. It does not check
+      facts and can be wrong. Always verify important claims with reliable sources or fact-checkers.</p>
+  </footer>
+</div>
+
+<script type="module">
+import { init, predict } from './demo.js';
+const $ = id => document.getElementById(id);
+const SAMPLES = {
+  s1: `City council approves new bus routes after public consultation. The municipal council voted 9-2 on Tuesday to add four bus routes connecting the eastern suburbs to the central business district, officials said. The decision follows a three-month public consultation in which residents submitted more than 1,200 comments, according to the transport department. "The new routes will cut average commute times for about 40,000 residents," the department's director told reporters after the vote. Two council members who voted against the plan said they were concerned about the cost, estimated at 18 million over five years. The routes are expected to begin operating next spring, pending approval of the annual budget.`,
+  s2: `SHOCKING: What they DON'T want you to know about the election!!! You won't believe what insiders just leaked. The mainstream media is completely silent, but patriots everywhere are waking up to the truth. Sources say the corrupt establishment has been hiding this for years, and now it is all coming out. Hillary and her globalist friends are panicking as the evidence piles up. Share this before it gets deleted! The elites are terrified that ordinary people will finally see what is really going on behind closed doors. Wake up, people. This is the biggest scandal in history and nobody is talking about it.`
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function updateCount() { const n = $('text').value.trim().split(/\s+/).filter(Boolean).length; $('count').textContent = n + ' words'; }
+$('text').addEventListener('input', updateCount);
+$('s1').onclick = () => { $('text').value = SAMPLES.s1; updateCount(); };
+$('s2').onclick = () => { $('text').value = SAMPLES.s2; updateCount(); };
+$('clear').onclick = () => { $('text').value = ''; updateCount(); $('result').style.display = 'none'; };
+
+function render(r, text) {
+  const fake = r.label === 'FAKE';
+  $('stamp').textContent = fake ? 'Likely fake' : 'Likely real';
+  $('stamp').className = 'stamp ' + (fake ? 'fake' : 'real');
+  $('conf').textContent = `P(fake) = ${(r.p_fake * 100).toFixed(1)}% · ${r.n_words} words analyzed`;
+  $('needle').style.left = (r.p_fake * 100) + '%';
+  $('warnings').innerHTML = r.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join('');
+
+  const ex = r.explanation || [];
+  $('chips').innerHTML = ex.length ? ex.map(e =>
+    `<span class="chip ${e.direction}">${esc(e.word)}<small>${e.impact > 0 ? '+' : ''}${(e.impact * 100).toFixed(1)}</small></span>`).join('')
+    : '<span class="note">No single word changed the score noticeably.</span>';
+
+  const max = Math.max(1e-6, ...ex.map(e => Math.abs(e.impact)));
+  const weights = Object.fromEntries(ex.map(e => [e.word, e.impact / max]));
+  $('hl').innerHTML = esc(text).replace(/[A-Za-z][A-Za-z'\-]+/g, w => {
+    const v = weights[w.toLowerCase()];
+    if (v === undefined) return w;
+    const a = (0.18 + 0.6 * Math.abs(v)).toFixed(2);
+    const col = v > 0 ? `rgba(234,88,12,${a})` : `rgba(37,99,235,${a})`;
+    return `<mark style="background:${col}">${w}</mark>`;
+  });
+  $('result').style.display = 'block';
+  $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('go').onclick = async () => {
+  const text = $('text').value.trim();
+  $('err').textContent = '';
+  if (!text) { $('err').textContent = 'Paste an article first.'; return; }
+  if (text.split(/\s+/).length < 3) { $('err').textContent = 'Please paste at least a few sentences of the article.'; return; }
+  $('go').disabled = true; $('go').textContent = 'Analyzing...';
+  try {
+    await ready;
+    const data = await predict(text, { onProgress: (i, n) => { $('go').textContent = `Explaining ${i}/${n}...`; } });
+    render(data, text);
+  } catch (e) { $('err').textContent = e.message || String(e); }
+  finally { $('go').disabled = false; $('go').textContent = 'Analyze'; }
+};
+
+// Load the model once; the button stays disabled until it is ready.
+const base = new URL('./', document.baseURI).pathname;
+$('go').disabled = true; $('go').textContent = 'Loading model...';
+const ready = init({
+  localModelPath: base,
+  onProgress: p => { if (p.status === 'progress' && p.file && p.file.endsWith('.onnx')) $('go').textContent = `Loading model ${Math.round(p.progress)}%`; },
+}).then(() => { $('go').disabled = false; $('go').textContent = 'Analyze'; })
+  .catch(e => { $('err').textContent = 'Could not load the model: ' + (e.message || e); $('go').textContent = 'Unavailable'; });
+
+fetch('models/onnx/meta.json').then(r => r.json()).then(i => {
+  const t = i.test || {}, o = i.ood || {};
+  $('model').innerHTML = `Model: <b>${esc(i.base_model || '')}</b> fine-tuned on <b>${esc(i.dataset || '')}</b>, exported to ONNX (INT8) and run in your browser. ` +
+    (t.accuracy ? `In-domain test accuracy ${(t.accuracy * 100).toFixed(1)}%` : '') +
+    (o.accuracy ? `, out-of-domain (LIAR claims) accuracy ${(o.accuracy * 100).toFixed(1)}%.` : '.') +
+    ` <a href="https://github.com/arnav-singh-20/Fake-news-detection">Source code</a>.`;
+}).catch(() => { $('model').textContent = ''; });
+</script>
+</body>
+</html>
