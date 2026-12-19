@@ -1,0 +1,67 @@
+{
+  "dataset": "mcintire",
+  "base_model": "distilbert-base-uncased",
+  "max_len": 256,
+  "test": {
+    "n": 623,
+    "accuracy": 0.9727,
+    "macro_f1": 0.9727,
+    "precision_fake": 0.9708,
+    "recall_fake": 0.9739,
+    "f1_fake": 0.9724,
+    "f1_real": 0.9731,
+    "confusion_matrix": [
+      [
+        307,
+        9
+      ],
+      [
+        8,
+        299
+      ]
+    ],
+    "roc_auc": 0.9945
+  },
+  "ood": {
+    "n": 10158,
+    "accuracy": 0.4791,
+    "macro_f1": 0.4432,
+    "precision_fake": 0.5895,
+    "recall_fake": 0.2027,
+    "f1_fake": 0.3017,
+    "f1_real": 0.5847,
+    "confusion_matrix": [
+      [
+        3724,
+        796
+      ],
+      [
+        4495,
+        1143
+      ]
+    ],
+    "roc_auc": 0.491
+  },
+  "onnx": {
+    "opset": 17,
+    "inputs": [
+      "input_ids",
+      "attention_mask",
+      "token_type_ids"
+    ],
+    "files": {
+      "fp32": "model.onnx",
+      "int8": "model.int8.onnx"
+    },
+    "parity": {
+      "fp32": {
+        "max_abs_diff_p_fake": 0.0,
+        "label_agreement": 1.0
+      },
+      "int8": {
+        "max_abs_diff_p_fake": 0.005518,
+        "label_agreement": 1.0
+      }
+    }
+  }
+}

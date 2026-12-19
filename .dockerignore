@@ -1,0 +1,11 @@
+data
+reports
+notebooks
+docs
+tests
+tools
+.git
+__pycache__
+models/transformer
+models/onnx/model.onnx
+*.zip

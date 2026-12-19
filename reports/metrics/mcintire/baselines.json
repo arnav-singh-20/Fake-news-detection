@@ -1,0 +1,493 @@
+{
+  "models": [
+    {
+      "experiment": "cleaned",
+      "model": "logreg",
+      "text": "text_clean",
+      "hyperparam": 16,
+      "char_ngrams": false,
+      "n_features": 200000,
+      "val": {
+        "n": 622,
+        "accuracy": 0.9357,
+        "macro_f1": 0.9357,
+        "precision_fake": 0.9265,
+        "recall_fake": 0.9446,
+        "f1_fake": 0.9355,
+        "f1_real": 0.9359,
+        "confusion_matrix": [
+          [
+            292,
+            23
+          ],
+          [
+            17,
+            290
+          ]
+        ],
+        "roc_auc": 0.9835
+      },
+      "test": {
+        "n": 623,
+        "accuracy": 0.9342,
+        "macro_f1": 0.9342,
+        "precision_fake": 0.9182,
+        "recall_fake": 0.9511,
+        "f1_fake": 0.9344,
+        "f1_real": 0.934,
+        "confusion_matrix": [
+          [
+            290,
+            26
+          ],
+          [
+            15,
+            292
+          ]
+        ],
+        "roc_auc": 0.9859
+      },
+      "ood": {
+        "n": 10158,
+        "accuracy": 0.5427,
+        "macro_f1": 0.4318,
+        "precision_fake": 0.5551,
+        "recall_fake": 0.887,
+        "f1_fake": 0.6829,
+        "f1_real": 0.1806,
+        "confusion_matrix": [
+          [
+            512,
+            4008
+          ],
+          [
+            637,
+            5001
+          ]
+        ],
+        "roc_auc": 0.5099
+      },
+      "seconds": 8.1
+    },
+    {
+      "experiment": "cleaned",
+      "model": "linear_svm",
+      "text": "text_clean",
+      "hyperparam": 1,
+      "char_ngrams": false,
+      "n_features": 200000,
+      "val": {
+        "n": 622,
+        "accuracy": 0.9357,
+        "macro_f1": 0.9357,
+        "precision_fake": 0.9238,
+        "recall_fake": 0.9479,
+        "f1_fake": 0.9357,
+        "f1_real": 0.9357,
+        "confusion_matrix": [
+          [
+            291,
+            24
+          ],
+          [
+            16,
+            291
+          ]
+        ],
+        "roc_auc": 0.9852
+      },
+      "test": {
+        "n": 623,
+        "accuracy": 0.9406,
+        "macro_f1": 0.9406,
+        "precision_fake": 0.9299,
+        "recall_fake": 0.9511,
+        "f1_fake": 0.9404,
+        "f1_real": 0.9408,
+        "confusion_matrix": [
+          [
+            294,
+            22
+          ],
+          [
+            15,
+            292
+          ]
+        ],
+        "roc_auc": 0.9876
+      },
+      "ood": {
+        "n": 10158,
+        "accuracy": 0.5387,
+        "macro_f1": 0.4418,
+        "precision_fake": 0.5544,
+        "recall_fake": 0.8606,
+        "f1_fake": 0.6744,
+        "f1_real": 0.2092,
+        "confusion_matrix": [
+          [
+            620,
+            3900
+          ],
+          [
+            786,
+            4852
+          ]
+        ],
+        "roc_auc": 0.5089
+      },
+      "seconds": 8.7
+    },
+    {
+      "experiment": "cleaned",
+      "model": "naive_bayes",
+      "text": "text_clean",
+      "hyperparam": 0.03,
+      "char_ngrams": false,
+      "n_features": 200000,
+      "val": {
+        "n": 622,
+        "accuracy": 0.9293,
+        "macro_f1": 0.9292,
+        "precision_fake": 0.9458,
+        "recall_fake": 0.9088,
+        "f1_fake": 0.9269,
+        "f1_real": 0.9315,
+        "confusion_matrix": [
+          [
+            299,
+            16
+          ],
+          [
+            28,
+            279
+          ]
+        ],
+        "roc_auc": 0.9771
+      },
+      "test": {
+        "n": 623,
+        "accuracy": 0.9213,
+        "macro_f1": 0.9213,
+        "precision_fake": 0.9243,
+        "recall_fake": 0.9153,
+        "f1_fake": 0.9198,
+        "f1_real": 0.9228,
+        "confusion_matrix": [
+          [
+            293,
+            23
+          ],
+          [
+            26,
+            281
+          ]
+        ],
+        "roc_auc": 0.9786
+      },
+      "ood": {
+        "n": 10158,
+        "accuracy": 0.4898,
+        "macro_f1": 0.4721,
+        "precision_fake": 0.5854,
+        "recall_fake": 0.2765,
+        "f1_fake": 0.3756,
+        "f1_real": 0.5686,
+        "confusion_matrix": [
+          [
+            3416,
+            1104
+          ],
+          [
+            4079,
+            1559
+          ]
+        ],
+        "roc_auc": 0.5196
+      },
+      "seconds": 8.8
+    }
+  ],
+  "leakage_audit": [
+    {
+      "experiment": "raw (no cleaning)",
+      "model": "logreg",
+      "text": "text_raw",
+      "hyperparam": 16,
+      "char_ngrams": false,
+      "n_features": 200000,
+      "val": {
+        "n": 622,
+        "accuracy": 0.9389,
+        "macro_f1": 0.9389,
+        "precision_fake": 0.9325,
+        "recall_fake": 0.9446,
+        "f1_fake": 0.9385,
+        "f1_real": 0.9393,
+        "confusion_matrix": [
+          [
+            294,
+            21
+          ],
+          [
+            17,
+            290
+          ]
+        ],
+        "roc_auc": 0.9844
+      },
+      "test": {
+        "n": 623,
+        "accuracy": 0.9374,
+        "macro_f1": 0.9374,
+        "precision_fake": 0.9241,
+        "recall_fake": 0.9511,
+        "f1_fake": 0.9374,
+        "f1_real": 0.9374,
+        "confusion_matrix": [
+          [
+            292,
+            24
+          ],
+          [
+            15,
+            292
+          ]
+        ],
+        "roc_auc": 0.9876
+      },
+      "ood": {
+        "n": 10158,
+        "accuracy": 0.5406,
+        "macro_f1": 0.4371,
+        "precision_fake": 0.5547,
+        "recall_fake": 0.8732,
+        "f1_fake": 0.6784,
+        "f1_real": 0.1958,
+        "confusion_matrix": [
+          [
+            568,
+            3952
+          ],
+          [
+            715,
+            4923
+          ]
+        ],
+        "roc_auc": 0.5095
+      },
+      "seconds": 8.5
+    },
+    {
+      "experiment": "probe raw[:100]",
+      "model": "logreg",
+      "text": "text_raw",
+      "hyperparam": 16,
+      "char_ngrams": false,
+      "n_features": 12750,
+      "val": {
+        "n": 622,
+        "accuracy": 0.8891,
+        "macro_f1": 0.889,
+        "precision_fake": 0.8993,
+        "recall_fake": 0.873,
+        "f1_fake": 0.886,
+        "f1_real": 0.892,
+        "confusion_matrix": [
+          [
+            285,
+            30
+          ],
+          [
+            39,
+            268
+          ]
+        ],
+        "roc_auc": 0.9601
+      },
+      "test": {
+        "n": 623,
+        "accuracy": 0.8652,
+        "macro_f1": 0.8651,
+        "precision_fake": 0.868,
+        "recall_fake": 0.8567,
+        "f1_fake": 0.8623,
+        "f1_real": 0.8679,
+        "confusion_matrix": [
+          [
+            276,
+            40
+          ],
+          [
+            44,
+            263
+          ]
+        ],
+        "roc_auc": 0.9457
+      },
+      "ood": {
+        "n": 10158,
+        "accuracy": 0.4795,
+        "macro_f1": 0.4719,
+        "precision_fake": 0.5532,
+        "recall_fake": 0.3235,
+        "f1_fake": 0.4083,
+        "f1_real": 0.5355,
+        "confusion_matrix": [
+          [
+            3047,
+            1473
+          ],
+          [
+            3814,
+            1824
+          ]
+        ],
+        "roc_auc": 0.4924
+      },
+      "seconds": 0.3
+    },
+    {
+      "experiment": "probe cleaned[:100]",
+      "model": "logreg",
+      "text": "text_clean",
+      "hyperparam": 16,
+      "char_ngrams": false,
+      "n_features": 12754,
+      "val": {
+        "n": 622,
+        "accuracy": 0.8891,
+        "macro_f1": 0.889,
+        "precision_fake": 0.8993,
+        "recall_fake": 0.873,
+        "f1_fake": 0.886,
+        "f1_real": 0.892,
+        "confusion_matrix": [
+          [
+            285,
+            30
+          ],
+          [
+            39,
+            268
+          ]
+        ],
+        "roc_auc": 0.9589
+      },
+      "test": {
+        "n": 623,
+        "accuracy": 0.862,
+        "macro_f1": 0.8619,
+        "precision_fake": 0.8671,
+        "recall_fake": 0.8502,
+        "f1_fake": 0.8586,
+        "f1_real": 0.8652,
+        "confusion_matrix": [
+          [
+            276,
+            40
+          ],
+          [
+            46,
+            261
+          ]
+        ],
+        "roc_auc": 0.9452
+      },
+      "ood": {
+        "n": 10158,
+        "accuracy": 0.4798,
+        "macro_f1": 0.4724,
+        "precision_fake": 0.5534,
+        "recall_fake": 0.3255,
+        "f1_fake": 0.4099,
+        "f1_real": 0.5349,
+        "confusion_matrix": [
+          [
+            3039,
+            1481
+          ],
+          [
+            3803,
+            1835
+          ]
+        ],
+        "roc_auc": 0.4902
+      },
+      "seconds": 0.3
+    },
+    {
+      "experiment": "cleaned + dates masked",
+      "model": "logreg",
+      "text": "text_clean",
+      "hyperparam": 16,
+      "char_ngrams": false,
+      "n_features": 200000,
+      "val": {
+        "n": 622,
+        "accuracy": 0.9277,
+        "macro_f1": 0.9277,
+        "precision_fake": 0.9119,
+        "recall_fake": 0.9446,
+        "f1_fake": 0.928,
+        "f1_real": 0.9273,
+        "confusion_matrix": [
+          [
+            287,
+            28
+          ],
+          [
+            17,
+            290
+          ]
+        ],
+        "roc_auc": 0.9809
+      },
+      "test": {
+        "n": 623,
+        "accuracy": 0.9374,
+        "macro_f1": 0.9374,
+        "precision_fake": 0.9214,
+        "recall_fake": 0.9544,
+        "f1_fake": 0.9376,
+        "f1_real": 0.9372,
+        "confusion_matrix": [
+          [
+            291,
+            25
+          ],
+          [
+            14,
+            293
+          ]
+        ],
+        "roc_auc": 0.9835
+      },
+      "ood": {
+        "n": 10158,
+        "accuracy": 0.5456,
+        "macro_f1": 0.4205,
+        "precision_fake": 0.5553,
+        "recall_fake": 0.9101,
+        "f1_fake": 0.6897,
+        "f1_real": 0.1512,
+        "confusion_matrix": [
+          [
+            411,
+            4109
+          ],
+          [
+            507,
+            5131
+          ]
+        ],
+        "roc_auc": 0.5099
+      },
+      "seconds": 13.9
+    }
+  ],
+  "reference": {
+    "ood_majority_class_accuracy": 0.555,
+    "test_majority_class_accuracy": 0.5072
+  }
+}
